@@ -1,0 +1,609 @@
+
+
+/* body {
+    margin: 0;
+    padding: 0;
+    background-image: url('cards/div2.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    background-color: #0a0a0f;
+    background-position: center;
+    background-repeat: no-repeat;
+} */
+
+/* ── Rotating card slider ── */
+/* .banner .slider {
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 8%;
+    left: calc(50% - 100px);
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    animation: autoRun 30s linear infinite;
+    z-index: 2;
+}
+
+@keyframes autoRun {
+    from { transform: perspective(1000px) rotateX(-16deg) rotateY(0deg); }
+    to   { transform: perspective(1000px) rotateX(-16deg) rotateY(360deg); }
+}
+
+.banner .slider .item {
+    position: absolute;
+    inset: 0;
+    transform:
+        rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(550px);
+}
+
+.banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+} */
+
+/* ── Bottom content bar ── */
+/* .banner .content {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1400px, 100vw);
+    padding-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 4;          /* above character */
+    /* pointer-events: none;
+} */ 
+
+/* ── Main title ── */
+/* .banner .content h1 {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 6em;          was 16em – now readable */
+    /* line-height: 1em;
+    color: #25283B;
+    position: relative;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.banner .content h1::after {
+    position: absolute;
+    inset: 0;
+    content: attr(data-content);
+    z-index: 2;
+    -webkit-text-stroke: 2px #d2d2d2;
+    color: transparent;
+} */
+
+/* ── Subtitle / tagline ── */
+/* .banner .content .author {
+    font-family: 'Poppins', sans-serif;
+    text-align: right;
+    max-width: 220px;
+    margin-bottom: 8px;
+} */
+
+/* .banner .content h2 {
+    font-size: 1.4em;        was 3em – scaled down to match */
+    /* font-weight: 600;
+    color: #d2d2d2;
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+} */
+
+/* ── Character / model — lives inside .slider, centred at the carousel origin ── */
+/* .banner .slider .model {
+    background-image: url('cards/character.png');
+
+    width: 260px;
+    height: 400px;
+
+    /* Centre on the carousel origin — no translateZ so it stays in the middle */
+    /* position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); */
+
+    /* background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+
+    z-index: 0;
+    pointer-events: none;
+} */ 
+
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    --cream:   #d2d2d2;
+    --dark:    #25283B;
+    --accent:  #c8a96e;
+    --dim:     rgba(210, 210, 210, 0.5);
+    --section-pad: 120px 5vw;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--cream);
+    background-image: url('cards/div2.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;   /* parallax — stays pinned while scrolling */
+}
+
+/* ── NAVBAR ── */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5vw;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+    backdrop-filter: blur(2px);
+}
+
+.nav-logo {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 1.1em;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 36px;
+}
+
+.nav-links a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8em;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+/* ── HERO / BANNER ── */
+.banner {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+}
+
+.banner .slider {
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 8%;
+    left: calc(50% - 100px);
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    animation: autoRun 30s linear infinite;
+    z-index: 2;
+}
+
+@keyframes autoRun {
+    from { transform: perspective(1000px) rotateX(-16deg) rotateY(0deg); }
+    to   { transform: perspective(1000px) rotateX(-16deg) rotateY(360deg); }
+}
+
+.banner .slider .item {
+    position: absolute;
+    inset: 0;
+    transform:
+        rotateY(calc((var(--position) - 1) * (360 / var(--quantity)) * 1deg))
+        translateZ(550px);
+}
+
+.banner .slider .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.banner .content {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1400px, 100vw);
+    padding-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.banner .content h1 {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 6em;
+    line-height: 1em;
+    color: var(--dark);
+    position: relative;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.banner .content h1::after {
+    position: absolute;
+    inset: 0;
+    content: attr(data-content);
+    z-index: 2;
+    -webkit-text-stroke: 2px var(--cream);
+    color: transparent;
+}
+
+.banner .content .author {
+    font-family: 'Poppins', sans-serif;
+    text-align: right;
+    max-width: 220px;
+    margin-bottom: 8px;
+}
+
+.banner .content h2 {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: var(--cream);
+    margin: 0;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+}
+
+.banner .slider .model {
+    background-image: url('cards/character.png');
+    width: 260px;
+    height: 400px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+
+
+@keyframes fadeUpDown {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+    50%       { opacity: 1;   transform: translateX(-50%) translateY(6px); }
+}
+
+/* ── SHARED SECTION STYLES ── */
+section {
+    position: relative;
+    background: transparent;
+}
+
+.section-label {
+    display: block;
+    font-size: 0.72em;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+/* ── ABOUT ── */
+.about {
+    padding: var(--section-pad);
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+}
+
+.about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.about-text {
+    flex: 1;
+    min-width: 280px;
+}
+
+.about-text h2 {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 3.2em;
+    line-height: 1.1;
+    color: var(--cream);
+    margin: 0 0 24px;
+}
+
+.about-text p {
+    font-size: 1em;
+    line-height: 1.8;
+    color: var(--dim);
+    margin: 0 0 16px;
+}
+
+.about-visual {
+    flex: 1;
+    min-width: 260px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.about-glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(200, 169, 110, 0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.about-stat {
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+}
+
+.about-stat span {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 2.8em;
+    color: var(--cream);
+    line-height: 1;
+}
+
+.about-stat small {
+    font-size: 0.78em;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    text-transform: uppercase;
+}
+
+/* ── EXPLORE ── */
+.explore {
+    padding: var(--section-pad);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.explore-header {
+    max-width: 1200px;
+    margin: 0 auto 56px;
+}
+
+.explore-header h2 {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 3em;
+    color: var(--cream);
+    margin: 0 0 8px;
+}
+
+.explore-header p {
+    font-size: 0.9em;
+    color: var(--dim);
+    margin: 0;
+}
+
+.explore-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.explore-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    border: 5px whitesmoke solid;
+}
+
+.explore-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.explore-card:hover img {
+    transform: scale(1.08);
+}
+
+.explore-card-info {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.88) 40%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.explore-card:hover .explore-card-info {
+    opacity: 1;
+}
+
+.explore-card-info h3 {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 1.4em;
+    color: var(--cream);
+    margin: 0 0 8px;
+    letter-spacing: 0.05em;
+}
+
+.explore-card-info p {
+    font-size: 0.82em;
+    color: var(--dim);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ── CONTACT ── */
+.contact {
+    padding: var(--section-pad);
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+}
+
+.contact-inner {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.contact-inner h2 {
+    font-family: 'ICA Rubrik', sans-serif;
+    font-size: 3em;
+    color: var(--cream);
+    margin: 0 0 12px;
+}
+
+.contact-sub {
+    font-size: 0.95em;
+    color: var(--dim);
+    margin: 0 0 40px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.form-row input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(210,210,210,0.2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9em;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.3s ease;
+    resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(210,210,210,0.35);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent);
+}
+
+.contact-form button {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82em;
+    letter-spacing: 0.18em;
+    padding: 14px 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.contact-form button:hover {
+    background: var(--accent);
+    color: #0a0a0f;
+}
+
+/* ── FOOTER ── */
+.footer {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(210,210,210,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.78em;
+    color: var(--dim);
+    letter-spacing: 0.06em;
+}
+
+.footer-tag {
+    font-style: italic;
+    color: var(--accent);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    .banner .content h1 { font-size: 3.2em; }
+    .about-inner { flex-direction: column; gap: 48px; }
+    .about-text h2 { font-size: 2.2em; }
+    .explore-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+    .contact-inner h2 { font-size: 2em; }
+    .nav-links { gap: 20px; }
+    .footer { flex-direction: column; text-align: center; }
+}
